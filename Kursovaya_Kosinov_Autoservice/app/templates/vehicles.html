@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Автомобили</h1>
+{% if current_user.role=='client' %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+  <label>Марка<input name="make" required maxlength="60" pattern="[A-Za-zА-Яа-яЁё0-9 .,'’()_+/-]+" title="Введите марку автомобиля"></label>
+  <label>Модель<input name="model" required maxlength="60" pattern="[A-Za-zА-Яа-яЁё0-9 .,'’()_+/-]+" title="Введите модель автомобиля"></label>
+  <label>Год выпуска
+    <input name="year" type="number" inputmode="numeric" min="1940" max="{{ current_year }}" step="1" required
+      oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)"
+      title="Укажите целый год от 1940 до {{ current_year }}">
+  </label>
+  <small>Допустимый диапазон: 1940–{{ current_year }}</small>
+  <label>VIN<input name="vin" required minlength="5" maxlength="17" pattern="[A-HJ-NPR-Z0-9a-hj-npr-z]+" title="От 5 до 17 латинских букв и цифр, без I, O, Q"></label>
+  <button>Добавить</button>
+</form>
+{% endif %}
+<table><tr><th>Марка</th><th>Модель</th><th>Год</th><th>История</th><th>Действие</th></tr>
+{% for v in vehicles %}<tr><td>{{v.make}}</td><td>{{v.model}}</td><td>{{v.year or '—'}}</td><td><a href="/history/{{v.id}}">История</a></td><td>
+{% if current_user.role == 'client' or current_user.role == 'admin' %}
+<form method="post" action="{{ url_for('main.delete_vehicle', vid=v.id) }}" onsubmit="return confirm('Удалить автомобиль? Если к нему привязаны заявки, удаление будет запрещено.');">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Удалить</button></form>
+{% else %}—{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

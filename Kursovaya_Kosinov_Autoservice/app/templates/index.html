@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}NAG AUTO — сервис без компромиссов{% endblock %}
+{% block content %}
+<section class="brand-banner"><img src="{{ url_for('static', filename='nag-auto-brand.png') }}" alt="NAG AUTO — автомобильные бренды"></section>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="red-dot"></span> NAG AUTO / SERVICE DIVISION</div>
+    <p class="hero-kicker">ENGINEERED FOR THE ROAD</p>
+    <h1>ТВОЙ АВТОМОБИЛЬ.<br><em>НАШ СТАНДАРТ.</em></h1>
+    <p class="hero-desc">Техническое обслуживание, ремонт и подбор расходных материалов. Контроль каждого этапа — в одной системе.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-large" href="{{ url_for('main.register') }}">Записаться на сервис <span>↗</span></a><a class="btn btn-outline btn-large" href="{{ url_for('main.index') }}">Перейти в магазин</a></div>
+    <div class="hero-stats"><div><b>01</b><span>СЕРВИС</span></div><div><b>02</b><span>ЗАПЧАСТИ</span></div><div><b>03</b><span>КОНТРОЛЬ</span></div></div>
+  </div>
+  <div class="hero-visual"><div class="hero-car"></div><div class="visual-label"><b>PERFORMANCE</b><span>NO COMPROMISE</span></div><div class="vertical-mark">NAG / 2026</div></div>
+  <div class="hero-watermark">NAG</div>
+</section>
+<section class="section-heading"><div><div class="eyebrow">WHAT WE DO</div><h2>ОДНА ПЛАТФОРМА.<br><em>ПОЛНЫЙ КОНТРОЛЬ.</em></h2></div><p>От первой заявки до истории обслуживания и нужной детали — всё в одном месте.</p></section>
+<section class="feature-grid">
+<a class="feature-card feature-service" href="{{ url_for('main.new_request') }}"><span class="feature-index">01 / SERVICE</span><div><h3>СЕРВИС<br>И РЕМОНТ</h3><p>Запись, статусы работ и история автомобиля.</p><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></div></a>
+<a class="feature-card feature-parts" href="{{ url_for('main.index') }}"><span class="feature-index">02 / PARTS</span><div><h3>МАГАЗИН<br>ЗАПЧАСТЕЙ</h3><p>Масла, фильтры и расходные материалы.</p><b>В КАТАЛОГ ↗</b></div></a>
+<a class="feature-card feature-account" href="{{ url_for('main.dashboard') if current_user.is_authenticated else url_for('main.login') }}"><span class="feature-index">03 / CONTROL</span><div><h3>ЛИЧНЫЙ<br>КАБИНЕТ</h3><p>Автомобили, заявки и контроль обслуживания.</p><b>МОЙ КАБИНЕТ ↗</b></div></a>
+</section>
+<section class="manifesto"><div class="manifesto-mark">N.</div><div><div class="eyebrow">NAG AUTO PHILOSOPHY</div><h2>НЕ ПРОСТО РЕМОНТ.<br><em>ОТВЕТСТВЕННОСТЬ ЗА РЕЗУЛЬТАТ.</em></h2></div><span>DRIVE<br>WITH CONFIDENCE</span></section>
+{% endblock %}

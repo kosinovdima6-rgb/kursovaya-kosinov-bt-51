@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Регистрация клиента</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>ФИО
+    <input name="full_name" type="text" required minlength="5" maxlength="120"
+      pattern="[A-Za-zА-Яа-яЁё]+( [A-Za-zА-Яа-яЁё]+){1,2}"
+      title="Только буквы и пробелы: фамилия, имя и отчество (необязательно)"
+      oninput="this.value=this.value.replace(/[^A-Za-zА-Яа-яЁё ]/g,'').replace(/\s{2,}/g,' ').replace(/^ /,'')">
+  </label>
+  <label>Телефон
+    <input name="phone" type="text" inputmode="numeric" autocomplete="tel" required minlength="10" maxlength="15"
+      pattern="[0-9]{10,15}" placeholder="79991234567"
+      title="Только цифры, от 10 до 15 знаков"
+      oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,15)">
+  </label>
+  <label>Логин
+    <input name="username" required minlength="3" maxlength="80" pattern="[A-Za-zА-Яа-яЁё0-9_.-]+">
+  </label>
+  <label>Пароль
+    <input name="password" type="password" required minlength="10">
+  </label>
+  <button>Зарегистрироваться</button>
+</form>
+{% endblock %}

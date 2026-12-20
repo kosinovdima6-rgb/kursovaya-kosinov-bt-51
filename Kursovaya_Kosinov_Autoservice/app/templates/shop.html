@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Магазин · NAG AUTO{% endblock %}
+{% block content %}
+<section class="shop-hero">
+  <div class="eyebrow"><span class="red-dot"></span> NAG AUTO / PARTNER STORES</div>
+  <h1>НУЖНЫЕ ДЕТАЛИ.<br><em>ПРОВЕРЕННЫЕ МАГАЗИНЫ.</em></h1>
+  <p>Выберите категорию — NAG AUTO перенаправит вас в профильный каталог партнёрского интернет-магазина.</p>
+  <div class="shop-cats">
+    <a class="filter-chip active" href="#partner-catalog">КАТАЛОГИ</a>
+    <a class="filter-chip" href="https://maslenka46.ru/catalog/masla/" target="_blank" rel="noopener noreferrer">МАСЛА ↗</a>
+    <a class="filter-chip" href="https://www.exist.ru/catalog/default.aspx" target="_blank" rel="noopener noreferrer">ЗАПЧАСТИ И РАСХОДНИКИ ↗</a>
+  </div>
+</section>
+<div class="catalog-toolbar" id="partner-catalog"><span>ВНЕШНИЕ КАТАЛОГИ / <b>ПАРТНЁРСКИЕ МАГАЗИНЫ</b></span><span class="cart-counter">ПЕРЕХОД НА САЙТ ПАРТНЁРА ↗</span></div>
+<section class="partner-grid">
+  <a class="partner-card partner-oil" href="https://maslenka46.ru/catalog/masla/" target="_blank" rel="noopener noreferrer">
+    <div class="partner-art oil-art"><span>01</span><b>OIL<br>SELECTION</b></div>
+    <div class="partner-copy"><span class="product-brand">NAG AUTO / LUBRICANTS</span><h2>МАСЛА И ТЕХНИЧЕСКИЕ ЖИДКОСТИ</h2><p>Моторные и трансмиссионные масла, промывочные и индустриальные масла, жидкости ГУР.</p><span class="partner-cta">ОТКРЫТЬ КАТАЛОГ МАСЕЛ <b>↗</b></span><small>Партнёрский каталог: Масленка46</small></div>
+  </a>
+  <a class="partner-card partner-parts" href="https://www.exist.ru/catalog/default.aspx" target="_blank" rel="noopener noreferrer">
+    <div class="partner-art parts-art"><span>02</span><b>PARTS<br>& SUPPLIES</b></div>
+    <div class="partner-copy"><span class="product-brand">NAG AUTO / COMPONENTS</span><h2>ФИЛЬТРЫ И РАСХОДНИКИ</h2><p>Каталог автозапчастей, запчасти для ТО, фильтры, аксессуары и товары для обслуживания автомобиля.</p><span class="partner-cta">ОТКРЫТЬ КАТАЛОГ EXIST <b>↗</b></span><small>Партнёрский каталог: EXIST</small></div>
+  </a>
+</section>
+<div class="partner-disclaimer">NAG AUTO не продаёт товары через эти ссылки. При переходе вы покидаете сайт учебного проекта и открываете внешний интернет-магазин. Наличие, цены, условия оплаты и доставки уточняйте на сайте продавца.</div>
+{% endblock %}

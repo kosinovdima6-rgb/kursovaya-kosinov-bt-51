@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}Администрирование · NIGHTSHIFT{% endblock %}
+{% block content %}
+<section class="hero-head"><div><div class="eyebrow"><span class="pulse"></span> CONTROL CENTER / ADMIN</div><h1>Панель <em>управления.</em></h1><p>Контроль учётных записей, безопасности и состояния автосервиса.</p></div><a class="btn btn-primary" href="{{ url_for('main.users') }}">＋ Управление пользователями</a></section>
+<section class="metric-grid">
+<article class="metric"><span class="metric-label">ПОЛЬЗОВАТЕЛИ</span><strong>{{ stats.users }}</strong><span class="metric-foot">{{ stats.clients }} клиентов · {{ stats.employees }} сотрудников</span><b class="metric-icon">◎</b></article>
+<article class="metric"><span class="metric-label">ЗАЯВКИ</span><strong>{{ stats.requests }}</strong><span class="metric-foot">{{ stats.new }} новых</span><b class="metric-icon">▤</b></article>
+<article class="metric"><span class="metric-label">В РАБОТЕ</span><strong>{{ stats.progress }}</strong><span class="metric-foot">{{ stats.done }} выполнено</span><b class="metric-icon">⌁</b></article>
+<article class="metric"><span class="metric-label">АВТОМОБИЛИ</span><strong>{{ stats.vehicles }}</strong><span class="metric-foot">{{ stats.parts }} складских позиций</span><b class="metric-icon">▱</b></article>
+</section>
+<section class="split-grid">
+<article class="panel"><div class="panel-head"><div><div class="eyebrow">ACCESS CONTROL</div><h2>Роли системы</h2></div></div>
+<div class="role-row"><span>Клиенты</span><strong>{{ stats.clients }}</strong></div><div class="role-row"><span>Сотрудники</span><strong>{{ stats.employees }}</strong></div><div class="role-row"><span>Мастера сервиса (сотрудники)</span><strong>{{ stats.masters }}</strong></div><div class="role-row"><span>Администраторы</span><strong>{{ stats.users-stats.clients-stats.employees }}</strong></div>
+<a class="btn btn-secondary btn-wide" href="{{ url_for('main.users') }}">Открыть управление аккаунтами</a></article>
+<article class="panel"><div class="panel-head"><div><div class="eyebrow">LATEST ACCOUNTS</div><h2>Новые пользователи</h2></div></div>
+{% for u in recent_users %}<div class="compact-row"><span class="avatar">{{ u.full_name[:1]|upper }}</span><div class="compact-main"><b>{{ u.full_name }}</b><small>@{{ u.username }}</small></div><span class="role-chip">{{ role_labels.get(u.role,u.role) }}{% if u.is_service_master %} · мастер{% endif %}</span></div>{% else %}<p class="muted">Пользователей пока нет.</p>{% endfor %}</article>
+</section>
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">SECURITY AUDIT</div><h2>Журнал действий</h2></div><span class="live-tag">AUDIT LOG</span></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>ВРЕМЯ</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СОБЫТИЕ</th><th>ДЕТАЛИ</th><th>IP</th></tr></thead><tbody>
+{% for log in recent_logs %}<tr><td>{{ log.created_at.strftime('%d.%m.%Y %H:%M:%S') }}</td><td>{{ log.user.username if log.user else 'Гость' }}</td><td>{{ log.event }}</td><td>{{ log.details or '—' }}</td><td>{{ log.ip_address or '—' }}</td></tr>{% else %}<tr><td colspan="5">Записей пока нет.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

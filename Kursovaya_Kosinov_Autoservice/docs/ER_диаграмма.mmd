@@ -1,0 +1,11 @@
+erDiagram
+ USER ||--o{ VEHICLE : owns
+ VEHICLE ||--o{ SERVICE_REQUEST : has
+ USER ||--o{ SERVICE_REQUEST : client
+ PART ||--o{ PART_MOVEMENT : records
+ USER ||--o{ PART_MOVEMENT : performs
+ USER { int id PK string username UK string password_hash string role binary phone_encrypted }
+ VEHICLE { int id PK int owner_id FK string make string model binary vin_encrypted }
+ SERVICE_REQUEST { int id PK int vehicle_id FK int client_id FK int mechanic_id FK string status text description }
+ PART { int id PK string sku UK string name int quantity decimal unit_price }
+ PART_MOVEMENT { int id PK int part_id FK int user_id FK int delta string reason }
